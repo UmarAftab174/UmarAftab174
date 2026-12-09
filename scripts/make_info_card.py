@@ -9,38 +9,35 @@ document is well-formed XML so GitHub renders it as image/svg+xml.
 ACCENT = "#39d353"    # green labels / section headers (brand accent)
 FG = "#c9d1d9"        # values
 MUTED = "#7d8590"     # chrome / rule
-TITLE = "umar@github: ~$ neofetch"
+TITLE = "umar@github ~ neofetch"
 
 # ---- geometry ----------------------------------------------------------
 FONT_SIZE = 19
-CHAR_W = FONT_SIZE * 0.6
-LINE_H = 32
 PAD = 26
 TITLE_H = 34
+CARD_WIDTH = 861
+CARD_HEIGHT = 738
+LINE_H = 40
 
 # Each line is a list of (text, color, bold) segments. [] renders as a gap.
 LINES = [
     [("umar@github", ACCENT, True)],
     [("-----------", MUTED, False)],
-    [("AI Engineer", FG, False)],
+    [("Co-founder & CTO @ Dewyize | AI & ML Engineer", FG, False)],
     [("BS Artificial Intelligence, Bahria University", FG, False)],
     [("Karachi, Pakistan", FG, False)],
     [],
-    [("─ Experience", ACCENT, True)],
-    [("Unikrew Solutions - AI Intern (Jun-Sept 2026)", FG, False)],
-    [("Freelance - Full Stack AI Developer (Aug 2025-Present)", FG, False)],
-    [("DARC Technologies - R&D Intern (Jul-Oct 2025)", FG, False)],
-    [("Excelerate - Data Analyst Intern (Feb-Mar 2025)", FG, False)],
+    [("- Experience", ACCENT, True)],
+    [("Dewyize - Co-founder & CTO (Aug 2025 - Present)", FG, False)],
+    [("Tracifai - AI & CV Intern (Oct 2026 - Present)", FG, False)],
+    [("Unikrew Solutions - AI Intern (Jun - Sept 2026)", FG, False)],
+    [("DARC Technologies - R&D Intern (Jul - Oct 2025)", FG, False)],
     [],
-    [("─ Skills & Technologies", ACCENT, True)],
-    [("Languages: Python, C++", FG, False)],
-    [("LLM & AI Systems: LangChain, LangGraph, Google Generative AI,", FG, False)],
-    [("     Unsloth, QLoRA Fine-Tuning, vLLM, llama.cpp (GGUF),", FG, False)],
-    [("     Model Quantization, On-Premise LLM Deployment", FG, False)],
-    [("Machine Learning: TensorFlow, Supervised Learning, Predictive Modeling,", FG, False)],
-    [("     Classification, scikit-learn, Unsupervised Learning,", FG, False)],
-    [("Cloud & DevOps: Docker, GCP, Jenkins", FG, False)],
-    [("Database: MySQL, PostgreSQL, MS Access, MS SQL Server, Redis.", FG, False)]
+    [("- Skills & Technologies", ACCENT, True)],
+    [("Languages: Python, TypeScript, C++, SQL", FG, False)],
+    [("LLMs & AI: vLLM, QLoRA, Unsloth, LangGraph, RAG, llama.cpp", FG, False)],
+    [("Vision & ML: PyTorch, YOLO, TensorFlow, ONNX, FAISS", FG, False)],
+    [("Backend & Cloud: FastAPI, PostgreSQL, Redis, Docker, GCP", FG, False)]
 ]
 
 
@@ -49,11 +46,9 @@ def _esc(s):
 
 
 def generate_info_card(output_path):
-    cols = max((sum(len(t) for t, _, _ in segs) for segs in LINES), default=40)
-    text_w = cols * CHAR_W
-    W = round(PAD * 2 + text_w)
+    W = CARD_WIDTH
+    H = CARD_HEIGHT
     y0 = TITLE_H + 24
-    H = round(y0 + len(LINES) * LINE_H + 8)
     dur = 0.12
 
     p = [
